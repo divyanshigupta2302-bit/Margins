@@ -77,6 +77,9 @@
   .subbox input[type=email]:focus{outline:3px solid #d9c9ff;border-color:var(--purple)}
   .subbox .btn{border:0;font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:11px 24px}
   .thanks{margin-top:14px;background:#fff;border-left:5px solid var(--purple);border-radius:0 12px 12px 0;padding:10px 14px;font-size:14px;color:#333;text-align:left}
+  .body .fig{margin:6px 0 24px}
+  .body .fig svg{display:block;width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:16px}
+  .body .fig figcaption{margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -107,7 +110,7 @@
     <div class="meta" id="bMeta"></div>
     <div class="body" id="bBody"></div>
     <div class="ending" id="bEnd">
-      <div class="q"><i>&#10077;</i><p>Hit reply and be honest: have you ever been called &ldquo;typical Gen Z&rdquo; at work, and did you clap back or just give the stare?</p></div>
+      <div class="q"><i>&#10077;</i><p id="bQ"></p></div>
       <p class="t">I want to read every reply email.</p>
       <p class="t"><b>Until next week,<br>Divyanshi</b></p>
     </div>
@@ -202,6 +205,117 @@
     <p class="src">Sources: Deloitte Global 2026 Gen Z and Millennial Survey; LinkedIn India (May 2026); Redseer; Business Today–PRICE Gen Z survey (Jan 2026); Rukam Capital–YouGov study; Business Standard, YourStory and TechCrunch (Zepto). These are survey figures, so they show what people say, not what everyone does.</p>
 </template>
 
+<template id="post-office-50-paise">
+<p>Hey folks, Divyanshi here.</p>
+
+    <p>Welcome back to <b>The Margins</b>, where we look at the angles people skip while everyone’s busy sharing the headline.</p>
+
+    <p>This week’s headline made the rounds for all the right reasons: <b>a post office in Chennai was ordered to pay ₹15,000 for not returning 50 paise.</b> Cue the jokes. I laughed too. Then I kept thinking about it.</p>
+
+    <h2>What actually happened</h2>
+    <p>In December 2023, a man named Manasha went to the Polichalur post office to send a registered letter. The postage was ₹29.50. He paid ₹30 and waited for his 50 paise. The clerk said the software rounds amounts to the nearest rupee, so there was no change to give.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Receipt showing a fee of 29.50 rupees, 30 paid, 50 paise change due but rounded off to nothing" style="font-family:var(--body)">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
+        <rect x="20" y="16" width="340" height="228" rx="12" fill="#fff" stroke="#e6e6ec" stroke-width="2"/>
+        <text x="40" y="50" font-size="16" font-weight="700" fill="#111">Polichalur post office</text>
+        <line x1="40" y1="64" x2="340" y2="64" stroke="#cfcfd6" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="40" y="96" font-size="16" fill="#444">Registered letter</text><text x="340" y="96" font-size="16" fill="#111" text-anchor="end">&#8377;29.50</text>
+        <text x="40" y="128" font-size="16" fill="#444">Paid in cash</text><text x="340" y="128" font-size="16" fill="#111" text-anchor="end">&#8377;30.00</text>
+        <line x1="40" y1="146" x2="340" y2="146" stroke="#cfcfd6" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="40" y="180" font-size="17" font-weight="700" fill="#7c3aed">Change due</text><text x="340" y="180" font-size="17" font-weight="700" fill="#7c3aed" text-anchor="end">&#8377;0.50</text>
+        <rect x="40" y="198" width="300" height="30" rx="15" fill="#f5f0ff"/>
+        <text x="190" y="218" font-size="13" fill="#7c3aed" font-weight="700" text-anchor="middle">Software: round to nearest &#8377;1</text>
+        <path d="M366 178 C 400 178, 410 150, 438 142" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#ah)"/>
+        <circle cx="520" cy="112" r="68" fill="#f5f0ff" stroke="#7c3aed" stroke-width="3"/>
+        <text x="520" y="124" font-size="46" font-weight="900" fill="#7c3aed" text-anchor="middle" style="font-family:var(--display)">50</text>
+        <text x="520" y="150" font-size="16" fill="#7c3aed" text-anchor="middle">paise</text>
+        <text x="520" y="212" font-size="15" font-weight="700" fill="#2340e8" text-anchor="middle">Returned at the counter:</text>
+        <text x="520" y="236" font-size="22" font-weight="900" fill="#2340e8" text-anchor="middle" style="font-family:var(--display)">&#8377;0</text>
+      </svg>
+      <figcaption>How a &#8377;29.50 fee turned into a court case.</figcaption>
+    </figure>
+
+    <p>He offered to pay through UPI instead, so the exact amount could go through. The post office said no, citing a technical issue. So he did what almost nobody does over 50 paise: he filed a complaint with the district consumer commission.</p>
+
+    <p>India Post’s defence was that amounts under 50 paise are normally ignored and the software is set to round. The commission called it an unfair trade practice under the Consumer Protection Act, 2019, and ordered the post office to refund the 50 paise, pay ₹10,000 for mental agony and service deficiency, and pay ₹5,000 towards costs.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 170" role="img" aria-label="Timeline: December 2023 letter posted, about 9 months later the commission order on 11 September 2024, about 6 weeks later the story hits the news on 22 October 2024" style="font-family:var(--body)">
+        <line x1="80" y1="80" x2="560" y2="80" stroke="#cfcfd6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="80" y1="80" x2="320" y2="80" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="80" cy="80" r="11" fill="#2340e8"/><circle cx="320" cy="80" r="11" fill="#7c3aed"/><circle cx="560" cy="80" r="11" fill="#2340e8"/>
+        <text x="200" y="64" font-size="13" fill="#6b6b76" text-anchor="middle">about 9 months</text>
+        <text x="440" y="64" font-size="13" fill="#6b6b76" text-anchor="middle">about 6 weeks</text>
+        <text x="80" y="38" font-size="16" font-weight="700" fill="#111" text-anchor="middle">Dec 2023</text>
+        <text x="320" y="38" font-size="16" font-weight="700" fill="#111" text-anchor="middle">11 Sep 2024</text>
+        <text x="560" y="38" font-size="16" font-weight="700" fill="#111" text-anchor="middle">22 Oct 2024</text>
+        <text x="80" y="116" font-size="14" fill="#444" text-anchor="middle">Letter posted,</text><text x="80" y="136" font-size="14" fill="#444" text-anchor="middle">change not returned</text>
+        <text x="320" y="116" font-size="14" fill="#444" text-anchor="middle">Commission orders</text><text x="320" y="136" font-size="14" fill="#444" text-anchor="middle">&#8377;15,000 in total</text>
+        <text x="560" y="116" font-size="14" fill="#444" text-anchor="middle">Story hits the</text><text x="560" y="136" font-size="14" fill="#444" text-anchor="middle">news and goes viral</text>
+      </svg>
+      <figcaption>From one counter to a consumer ruling, in about ten months.</figcaption>
+    </figure>
+
+    <div class="stat">
+      <b>₹15,000</b>
+      <span>ordered in total: ₹10,000 compensation plus ₹5,000 litigation costs, on top of the 50 paise refund. One outlet worked out the “return” at nearly 3 million percent. Funny maths, easy joke.</span>
+    </div>
+
+    <h2>The story we’re told</h2>
+    <p>Man wins lottery over pocket change. Government department gets owned by a coin. Share, laugh, scroll.</p>
+
+    <hr class="divider">
+
+    <h2>The margin note (the part nobody talks about)</h2>
+    <p>Nobody wins ₹15,000 because 50 paise matters to them. They win because the <i>rule</i> behind it does.</p>
+
+    <p>Manasha’s argument went beyond his own coin. He said a rounding practice like this could add up to serious money over time and even mean lost GST revenue. Here’s a made-up example, not from the case, just to show scale: 50 paise on one customer is nothing. The same rule on a million transactions is ₹5 lakh, and every single person who paid it felt exactly nothing.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 230" role="img" aria-label="Illustration: one customer loses 50 paise, a million customers lose 5 lakh rupees" style="font-family:var(--body)">
+        <circle cx="80" cy="96" r="9" fill="#2340e8"/>
+        <text x="80" y="132" font-size="15" fill="#444" text-anchor="middle">1 customer</text>
+        <text x="80" y="156" font-size="20" font-weight="900" fill="#2340e8" text-anchor="middle" style="font-family:var(--display)">&#8377;0.50</text>
+        <path d="M150 96 L 262 96" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#ah3)"/>
+        <defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
+        <text x="206" y="82" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">&#215; 10 lakh</text>
+        <rect x="300" y="26" width="320" height="140" rx="14" fill="#f5f0ff" stroke="#7c3aed" stroke-width="2"/>
+        <circle cx="318" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/>
+        <text x="460" y="205" font-size="26" font-weight="900" fill="#7c3aed" text-anchor="middle" style="font-family:var(--display)">&#8377;5,00,000</text>
+        <text x="460" y="223" font-size="12" fill="#6b6b76" text-anchor="middle">and nobody felt it</text>
+      </svg>
+      <figcaption>Illustrative maths, not from the case: tiny losses add up when a rule repeats.</figcaption>
+    </figure>
+
+    <p>That’s the trick with small unfairness. It’s made of amounts too small to complain about, repeated enough times to be big. It survives because each person’s loss sits below their personal “is this worth my time” line.</p>
+
+    <div class="note"><b>The bit most posts skip:</b> rounding itself isn’t evil. Round to the nearest rupee and, in theory, you go down about as often as you go up. What made this case different is that he was on the losing side with no way out. The fee was ₹29.50, he’d paid ₹30, he offered a digital option that would have made it exact, and the answer was still no. A rule that can’t explain itself and can’t be avoided stops being a convenience and starts being a charge.</div>
+
+    <p><b>Consumer behaviour.</b> Be honest: would you have filed a complaint? Most of us wouldn’t. We do the quick maths in our heads, the time, the forms, the follow-ups, versus 50 paise, and we walk away. That’s practical. It’s also exactly why small rules stay unchallenged.</p>
+
+    <div class="stat">
+      <b>₹2.5 lakh</b>
+      <span>is what he first asked for as compensation for mental agony, plus ₹10,000 in costs. He got a fraction of the first and half of the second. The principle cost him real effort, and it still wasn’t about the money.</span>
+    </div>
+
+    <p><b>The quiet UPI subplot.</b> A lot of us, especially younger people, have basically stopped dealing with change. We pay the exact amount, to the paisa, in a couple of taps. UPI handles 29.50 without drama. So a counter that insists on whole rupees feels like a cash-era habit in a paisa-era country. That gap between how people actually pay and how some systems are set up is where these little disputes come from. Expect more of them.</p>
+
+    <h2>So what do we take from this?</h2>
+    <ul>
+      <li><b>Check the receipt.</b> This whole case started with a receipt showing ₹29.50.</li>
+      <li><b>Notice rounded rules.</b> “The system does it” is a setting someone chose, not a law of nature.</li>
+      <li><b>Ask who collects the shrugs.</b> If a million people each let it go, someone is on the other side of that number.</li>
+    </ul>
+
+    <p>It took one person treating 50 paise as a principle, not a price, to make a government department explain itself in writing. That’s a good reminder that the small stuff isn’t always small.</p>
+
+    <div class="note"><b>Margin note:</b> we argue loudly about the big numbers and let the tiny ones quietly set the rules. The 50 paise was never the story. The story was how many people would have let it go, and how many rules are still standing because they did.</div>
+
+    <p class="src">Sources: Times of India (22 Oct 2024); PTI via Business Standard (23 Oct 2024); Patrika (24 Oct 2024); Siasat. Reports differ on whether the incident was on 3 or 13 December 2023. The ₹5 lakh example is illustrative and not part of the case.</p>
+</template>
+
 <script>
   /* ===== 1) YOUR SOCIAL LINKS (a button with an empty link is hidden) ===== */
   const LINKS = { linkedin: "", instagram: "", x: "" };
@@ -212,7 +326,11 @@
   const POSTS = [
     { slug: "gen-z-at-work", tpl: "gen-z-at-work", date: "2026-12-05", read: 5,
       title: "Gen Z \u201ccan\u2019t work\u201d? Okay, but who\u2019s building the new office?",
-      excerpt: "The most mocked generation at work is quietly rewriting the rules. Burnout, leadership, Zepto and the numbers nobody mentions." }
+      excerpt: "The most mocked generation at work is quietly rewriting the rules. Burnout, leadership, Zepto and the numbers nobody mentions." },
+    { slug: "post-office-50-paise", tpl: "post-office-50-paise", date: "2026-12-09", read: 5,
+      title: "The 50 paise that cost India Post \u20b915,000",
+      excerpt: "A man in Chennai wanted his change back and ended up with \u20b915,000. The part everyone skipped: why tiny rules survive.",
+      end: "Hit reply and be honest: what\u2019s the smallest thing you\u2019ve ever fought over, and would you do it again?" }
   ];
 
   const PAGE = 10; let shown = PAGE;
@@ -242,6 +360,7 @@
       $("bTitle").textContent = p.title;
       $("bMeta").textContent = fmt(p.date) + " \u2022 " + p.read + " min read";
       $("bBody").innerHTML = $(p.tpl).innerHTML;
+      $("bQ").textContent = p.end || "Hit reply and be honest: have you ever been called \u201ctypical Gen Z\u201d at work, and did you clap back or just give the stare?";
       $("home").hidden = true; $("blog").hidden = false;
       document.title = p.title + " \u00b7 The Margins";
     } else {
