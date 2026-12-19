@@ -1,215 +1,493 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="supported-color-schemes" content="light">
-<title>Being rude to ChatGPT gets you better answers · The Margins</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<title>Divyanshi · The Margins</title>
+<meta name="description" content="Divyanshi writes The Margins, a weekly newsletter on the ideas people skip over.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;padding:0;background:#f4f4f8;}
-  img{border:0;display:block;max-width:100%;height:auto;}
-  a{color:#2340e8;}
-  @media only screen and (max-width:400px){
-    .txt{font-size:15px !important;line-height:26px !important;}
-  }
-  @media only screen and (max-width:620px){
-    .container{width:100% !important;}
-    .pad{padding-left:20px !important;padding-right:20px !important;}
-    .h1{font-size:26px !important;line-height:30px !important;}
-  }
-  @media only screen and (max-width:480px){
-    .gpad{padding:12px !important;}
-    .tw{font-size:16px !important;line-height:23px !important;}
-    .sc-l{font-size:11px !important;}
-    .sc-a{font-size:17px !important;line-height:22px !important;white-space:nowrap !important;}
-    .sc-b{font-size:20px !important;line-height:26px !important;}
-    .sc-x{font-size:10px !important;}
-    .sc-c{padding:12px 4px !important;}
-    .pc-n{font-size:24px !important;line-height:30px !important;}
-    .pc-l{font-size:11px !important;line-height:15px !important;}
-    .pc-c{padding:12px 8px !important;}
-    .st-n{font-size:24px !important;line-height:29px !important;}
-  }
+  :root { --blue:#2340e8; --purple:#7c3aed; --lilac:#f5f0ff; --ink:#111; --muted:#6b6b76; --line:#e6e6ec;
+          --display:'Montserrat','Arial Black',Arial,sans-serif; --body:Arial,Helvetica,sans-serif; }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);line-height:1.55;overflow-wrap:break-word}
+  a{color:inherit;text-decoration:none}
+  .col{max-width:720px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .nav{border-bottom:1px solid var(--line)}
+  .nav .col{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+  .logo{font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:-.4px;color:var(--blue);text-transform:uppercase;white-space:nowrap}
+  .tabs{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700}
+  .tabs .on{border-bottom:2px solid var(--purple);padding-bottom:2px}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 18px;transition:background .15s}
+  .btn:hover{background:var(--purple)}
+
+  /* profile */
+  .profile{text-align:center;padding:44px 0 30px}
+  .avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #fff;box-shadow:0 0 0 2px var(--purple)}
+  .profile h1{margin:16px 0 4px;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.5px}
+  .bio{margin:0 auto 16px;max-width:52ch;color:#444;font-size:15px}
+  .social{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+  .social a{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:#333}
+  .social a:hover{border-color:var(--purple);color:var(--purple)}
+  hr.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+  /* post list */
+  .post{display:block;padding:24px 0;border-bottom:1px solid var(--line)}
+  .post h2{margin:0 0 6px;font-family:var(--display);font-weight:800;font-size:clamp(19px,5vw,23px);line-height:1.25;letter-spacing:-.3px}
+  .post:hover h2{color:var(--purple)}
+  .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .post p{margin:0;font-size:15px;color:#444}
+  .more{text-align:center;padding:30px 0 10px}
+  .more button{font:inherit;font-weight:700;font-size:14px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:10px 26px;cursor:pointer}
+  .more button:hover{border-color:var(--purple);color:var(--purple)}
+  .empty{padding:40px 0;text-align:center;color:var(--muted)}
+
+  /* single blog page */
+  .back{display:inline-block;margin:26px 0 8px;font-size:14px;font-weight:700;color:var(--purple)}
+  .back:hover{text-decoration:underline}
+  .art h1{margin:6px 0 8px;font-family:var(--display);font-weight:900;font-size:clamp(26px,7vw,38px);line-height:1.15;letter-spacing:-.8px}
+  .art .meta{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .body{font-size:clamp(16px,4.2vw,18px);line-height:1.7;color:#1a1a1a}
+  .body p{margin:0 0 20px}
+  .body h2{margin:34px 0 12px;font-family:var(--display);font-weight:800;font-size:clamp(20px,5vw,25px);line-height:1.25;color:var(--blue)}
+  .body ul{margin:0 0 22px;padding-left:22px}
+  .body li{margin-bottom:10px}
+  .body .stat{margin:6px 0 22px;padding:14px 18px;background:var(--lilac);border-left:5px solid var(--purple);border-radius:0 12px 12px 0}
+  .body .stat b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(26px,7vw,32px);color:var(--purple);line-height:1.1;margin-bottom:4px}
+  .body .stat span{display:block;font-size:15.5px;line-height:1.55;color:#333}
+  .body .note{margin:6px 0 22px;padding:14px 18px;background:var(--lilac);border-left:5px solid var(--purple);border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.6;color:#333}
+  .body .divider{border:0;border-top:2px dashed #cfcfd6;margin:30px 0}
+  .body .src{font-size:13px;color:#777;line-height:1.5}
+  .ending{margin:34px 0 0;background:#2b2b2b;color:#fff;border-radius:16px;padding:22px}
+  .ending .q{background:#fff;border-radius:14px;padding:14px 20px 20px;text-align:center}
+  .ending .q i{display:block;font-style:normal;font-family:Georgia,serif;font-size:36px;line-height:1;color:#000}
+  .ending .q p{margin:6px 0 0;font-weight:700;font-size:clamp(17px,4.6vw,20px);line-height:1.45;color:var(--blue)}
+  .ending p.t{margin:18px 0 0}
+
+  footer{margin-top:50px;border-top:1px solid var(--line);padding:34px 20px 40px;text-align:center;font-size:13px;color:var(--muted)}
+  .subbox{max-width:520px;margin:0 auto 26px;background:var(--lilac);border:1.5px solid var(--purple);border-radius:18px;padding:24px clamp(16px,5vw,28px)}
+  .subbox h3{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:21px;color:var(--ink)}
+  .subbox p{margin:0 0 16px;font-size:14.5px;color:#444}
+  .subbox form{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+  .subbox input[type=email]{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:11px 18px;background:#fff;color:var(--ink)}
+  .subbox input[type=email]:focus{outline:3px solid #d9c9ff;border-color:var(--purple)}
+  .subbox .btn{border:0;font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:11px 24px}
+  .thanks{margin-top:14px;background:#fff;border-left:5px solid var(--purple);border-radius:0 12px 12px 0;padding:10px 14px;font-size:14px;color:#333;text-align:left}
+  .body .fig{margin:6px 0 24px}
+  .body .fig svg{display:block;width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:16px}
+  .body .fig figcaption{margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
 </style>
 </head>
-<body style="margin:0;padding:0;background:#f4f4f8;">
+<body>
 
-<!-- Preheader (inbox preview text) -->
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f4f4f8;font-size:1px;line-height:1px;">
-  Sam Altman said your “please” costs millions. I did the maths. The real cost of your tone is somewhere else.
-</div>
+<nav class="nav"><div class="col">
+  <a class="logo" href="#/">The Margins</a>
+  <div class="tabs"><a class="on" href="#/">Divyanshi</a><a class="btn" href="#" id="navSub">Subscribe</a></div>
+</div></nav>
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f8;">
-<tr><td align="center" style="padding:24px 12px;">
+<!-- HOME: profile + all blogs -->
+<main class="col" id="home">
+  <section class="profile">
+    <img class="avatar" src="header-photo.jpg" alt="Divyanshi">
+    <h1>Divyanshi</h1>
+    <p class="bio">I write The Margins, a weekly newsletter on the things people talk about less: the ideas, talks and angles left behind while everyone argues about the headline. Gen Z, work, consumer behaviour and young founders, in plain chit-chat.</p>
+    <div class="social"><a data-link="linkedin">LinkedIn</a><a data-link="instagram">Instagram</a><a data-link="x">X</a></div>
+  </section>
+  <hr class="rule">
+  <section id="list"></section>
+  <div class="more" id="more"></div>
+</main>
 
-  <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:#ffffff;border-radius:16px;overflow:hidden;">
+<!-- SINGLE BLOG PAGE (filled by the script when someone clicks a blog) -->
+<main class="col" id="blog" hidden>
+  <a class="back" href="#/">&larr; All issues</a>
+  <article class="art">
+    <h1 id="bTitle"></h1>
+    <div class="meta" id="bMeta"></div>
+    <div class="body" id="bBody"></div>
+    <div class="ending" id="bEnd">
+      <div class="q"><i>&#10077;</i><p id="bQ"></p></div>
+      <p class="t">I want to read every reply email.</p>
+      <p class="t"><b>Until next week,<br>Divyanshi</b></p>
+    </div>
+  </article>
+</main>
 
-    <!-- ============ HEADER IMAGE ============
-         To use a different banner: replace the src="..." link below with your image URL
-         (or click the image in Brevo's editor and upload a new one).
-         Best size: 1200px wide (it shows at 600px). Any height works. -->
-    <tr><td>
-      <img src="https://qpcld.img.ag.d.sendibm3.com/im/sh/E0wb1XsgsEl3.png?u=SyGgH01HHg313BYZOvzNkxP43LKz" width="600" alt="The Margins - a weekly newsletter by Divyanshi" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:14px 14px 0 0;">
-    </td></tr>
-    <!-- ============ END HEADER IMAGE ============ -->
+<footer>
+  <div class="subbox" id="subscribeForm">
+    <h3>Get The Margins every week</h3>
+    <p>One short, casual issue in your inbox. No spam.</p>
+    <form id="sibf" method="POST" action="https://6ee503dd.sibforms.com/serve/MUIFAP8kY_NH6xpd_M52Oqo-jeDXU0xnRaLwx6FcP-5CovrJa-8UPwqtCka0dIRh4qShiHfVq1uTPB8rCAUEJLuF1ZRH9SxVivzBmWgsUXsE6o6euYnhZ4lUHpN3VmZ2Bb-ga8ntWK0eC2LkdvnxIphv3nRnIk-76T-1EtxvtvLCeCcsgEslGYIsSJx7FexTbSC2_LHW4Rjd_XlRFQ==" target="_blank">
+      <input type="email" name="EMAIL" placeholder="you@email.com" required aria-label="Your email address" autocomplete="email">
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="hidden" name="locale" value="en">
+      <input type="hidden" name="html_type" value="simple">
+      <button type="submit" class="btn">Subscribe</button>
+    </form>
+    <div class="thanks" id="thanks" hidden>You&rsquo;re almost in! A new tab opened. Check your inbox and tap the confirm button.</div>
+  </div>
+  &copy; The Margins &middot; Written by Divyanshi
+</footer>
 
-    <!-- Title -->
-    <tr><td class="pad" style="padding:32px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;">
-      <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#7c3aed;font-weight:bold;margin-bottom:10px;">This week’s margin</div>
-      <h1 class="h1" style="margin:0 0 12px 0;font-family:Montserrat,'Arial Black',Arial,sans-serif;font-size:37px;line-height:43px;color:#111111;font-weight:900;letter-spacing:-.8px;">Being rude to ChatGPT gets you better answers</h1>
-      <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:27px;color:#6b6b76;">Sam Altman says your “please” costs millions. I did the maths. The real cost of your tone is somewhere nobody’s looking.</p>
-    </td></tr>
+<!-- ============ BLOG TEXT: one <template> per blog. The id must match "tpl" in POSTS below ============ -->
+<template id="gen-z-at-work">
+<p>Hey folks, Divyanshi here.</p>
 
-    <!-- Body -->
-    <tr><td class="pad txt" style="padding:20px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:29px;color:#1a1a1a;">
+    <p>Welcome back to <b>The Margins, a weekly newsletter</b> from me, where we break down the ideas, trends and conversations people skip over while everyone’s busy shouting about the headline version.</p>
 
-      <p style="margin:0 0 20px 0;">Hey folks, Divyanshi here.</p>
-      <p style="margin:0 0 20px 0;">Welcome back to <b>The Margins</b>, where we look at the angles people skip while everyone’s busy sharing the headline.</p>
-      <!-- OPTIONAL: add one line about your own moment here, e.g. the last time you caught yourself snapping at (or thanking) ChatGPT. -->
-      <p style="margin:0 0 20px 0;">Quick question before we start. When ChatGPT gets something wrong for the third time, what happens to your tone? Do you stay sweet, or does it slowly turn into <i>“NO. Read what I said. Again.”</i>?</p>
-      <p style="margin:0 0 20px 0;">Turns out the second one might actually work better. <b>Which is a slightly uncomfortable thing to learn about a tool most of us now talk to every day.</b></p>
+    <p>Today’s topic is practically a meme at this point: <b>Gen Z at work.</b></p>
 
-      <h2 style="margin:34px 0 12px 0;font-family:Montserrat,'Arial Black',Arial,sans-serif;font-weight:800;font-size:24px;line-height:30px;color:#2340e8;">What actually happened</h2>
-      <p style="margin:0 0 20px 0;">Two researchers at Penn State, Om Dobariya and Akhil Kumar, took 50 questions and rewrote each one in five tones, from very polite (“Would you be so kind as to solve the following question?”) all the way to very rude. Then they ran them through ChatGPT.</p>
+    <p>Let’s start with the <em class="q">“Gen Z stare.”</em> Remember when it went viral? Managers complained that young employees just <i>look</i> at them blankly in meetings, skip the small talk, and don’t “perform” enthusiasm. The internet had a field day.</p>
 
-      <!-- Graphic 1: rude vs polite -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px 0;table-layout:fixed;font-family:Arial,Helvetica,sans-serif;text-align:center;">
-        <tr>
-          <td class="pc-c" width="48%" valign="middle" style="background:#f5f0ff;border:1.5px solid #7c3aed;border-radius:12px;padding:14px 10px;">
-            <div class="pc-n" style="font-family:Montserrat,'Arial Black',Arial,sans-serif;font-size:30px;line-height:36px;font-weight:900;color:#7c3aed;">84.8%</div>
-            <div class="pc-l" style="font-size:12px;line-height:16px;color:#555555;">correct with “very rude” prompts</div>
-          </td>
-          <td width="4%" style="font-size:1px;line-height:1px;">&nbsp;</td>
-          <td class="pc-c" width="48%" valign="middle" style="background:#ffffff;border:1.5px solid #e6e6ec;border-radius:12px;padding:14px 10px;">
-            <div class="pc-n" style="font-family:Montserrat,'Arial Black',Arial,sans-serif;font-size:30px;line-height:36px;font-weight:900;color:#2340e8;">80.8%</div>
-            <div class="pc-l" style="font-size:12px;line-height:16px;color:#555555;">correct with “very polite” prompts</div>
-          </td>
-        </tr>
-      </table>
+    <p>And here’s the part I find funny: a lot of the loudest mocking comes from <i>other Gen Zers</i>. The 1997 babies roasting the 2005 babies for being “too online” or “too sensitive.” Same generation, different eras. Every generation finds someone younger to be embarrassed by, and we’ve apparently speed-run it.</p>
 
-      <p style="margin:0 0 20px 0;">Then, in July 2026, they went bigger: four AI models, 570 questions, seven tones ranging from flattering to threatening. This time accuracy barely moved. But something else did.</p>
+    <h2>The story we’re told</h2>
+    <p>Gen Z is lazy. Gen Z can’t take feedback. Gen Z quits in six months. Gen Z wants a corner office on day one.</p>
 
-      <!-- Stat box -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px 0;background:#f5f0ff;border-left:5px solid #7c3aed;border-radius:0 12px 12px 0;">
-        <tr><td style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;">
-          <div style="font-family:Montserrat,'Arial Black',Arial,sans-serif;font-size:31px;line-height:34px;font-weight:900;color:#7c3aed;">44.3%</div>
-          <div style="font-size:14.5px;line-height:23px;color:#333333;margin-top:4px;">is how much the length of the AI’s answers swung depending on tone. Polite, sweet-talking prompts got longer replies, which cost more computing power. Blunt prompts got shorter ones.</div>
-        </td></tr>
-      </table>
+    <h2>What the numbers say</h2>
+    <p>Deloitte’s 2026 Gen Z and Millennial Survey asked more than 22,500 people across 44 countries about work. A few things stood out.</p>
 
-      <p style="margin:0 0 20px 0;">When Fortune covered it last month, the study landed right on top of an older viral moment. Back in April 2025, someone on X asked how much OpenAI was losing on electricity because people say “please” and “thank you” to ChatGPT. Sam Altman replied:</p>
+    <div class="stat">
+      <b>48%</b>
+      <span>of Gen Z workers say they feel burned out or exhausted by their jobs. Calling that “lazy” is a stretch.</span>
+    </div>
 
-      <!-- Graphic 2: the reply -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px 0;background:#f5f0ff;border-radius:14px;">
-        <tr><td class="gpad" style="padding:18px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1.5px solid #e6e6ec;border-radius:10px;">
-            <tr><td style="padding:14px 16px 4px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#6b6b76;">
-              <b style="color:#111111;">Sam Altman</b> &nbsp;@sama · Apr 16, 2025
-            </td></tr>
-            <tr><td class="tw" style="padding:4px 16px 16px 16px;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:26px;color:#111111;font-weight:bold;">
-              tens of millions of dollars well spent--you never know
-            </td></tr>
-          </table>
-        </td></tr>
-      </table>
+    <div class="stat">
+      <b>76% vs 6%</b>
+      <span>76% of Gen Zs are interested in leadership eventually, but only 6% make it their main goal. Their top reasons: stress and burnout, and too much responsibility, each cited by 50%. We’re not allergic to leading. We just watched what it did to our bosses.</span>
+    </div>
 
-      <h2 style="margin:34px 0 12px 0;font-family:Montserrat,'Arial Black',Arial,sans-serif;font-weight:800;font-size:24px;line-height:30px;color:#2340e8;">The story we’re told</h2>
-      <p style="margin:0 0 20px 0;">Stop being nice to your AI. Rude prompts get better answers, and your manners are burning millions in electricity. Politeness is officially a waste.</p>
-      <p style="margin:0 0 20px 0;">Share, laugh, scroll.</p>
+    <div class="stat">
+      <b>55%</b>
+      <span>of Gen Zs say they’ve delayed major life decisions because of their finances. Most of us aren’t “entitled.” We’re doing rent math.</span>
+    </div>
 
-      <hr style="border:0;border-top:2px dashed #cfcfd6;margin:30px 0;">
+    <p>Also, many of us started working during or right after a pandemic. First internships on Zoom, no “learn by sitting next to someone” phase, and then we got blamed for not knowing the unwritten rules. That’s a training gap, not a character flaw.</p>
 
-      <h2 style="margin:0 0 12px 0;font-family:Montserrat,'Arial Black',Arial,sans-serif;font-weight:800;font-size:24px;line-height:30px;color:#2340e8;">The margin note (the part nobody talks about)</h2>
+    <p>And the things we’re “demanding” deserve a second look:</p>
+    <ul>
+      <li><b>Pay transparency.</b> Asking what a role pays isn’t rude. It’s math.</li>
+      <li><b>Boundaries.</b> Not answering emails at 11 PM isn’t laziness. Earlier generations wanted that too, they just didn’t feel they could ask.</li>
+      <li><b>Mental health.</b> We talk about burnout instead of wearing it like a badge.</li>
+      <li><b>Values.</b> Many of us would rather skip a company that doesn’t match what we believe in, and we’ll say so out loud.</li>
+    </ul>
+    <p>Funny how every “entitled” ask becomes a standard perk five years later.</p>
 
-      <p style="margin:0 0 20px 0;"><b>First, let’s actually check the “tens of millions.”</b> Altman’s reply was a joke. Even TechCrunch said his tone suggested he hadn’t done any precise maths. So let’s do it for him.</p>
-      <p style="margin:0 0 20px 0;">In a blog post two months later, Altman said an average ChatGPT query uses about 0.34 watt-hours of electricity. Let’s be generous and say people send <b>10 crore</b> separate “thank you” messages a day, and each costs as much as a full query:</p>
+    <hr class="divider">
 
-      <!-- Graphic 3: scale -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px 0;table-layout:fixed;font-family:Arial,Helvetica,sans-serif;text-align:center;">
-        <tr>
-          <td class="sc-c" width="28%" valign="middle" style="background:#ffffff;border:1.5px solid #e6e6ec;border-radius:12px;padding:14px 6px;">
-            <div class="sc-l" style="font-size:12px;line-height:16px;color:#555555;">1 “thank you”</div>
-            <div class="sc-a" style="font-family:Montserrat,'Arial Black',Arial,sans-serif;font-size:22px;line-height:28px;font-weight:900;color:#2340e8;">0.34 Wh</div>
-          </td>
-          <td class="sc-x" width="16%" align="center" valign="middle" style="font-size:12px;line-height:16px;font-weight:bold;color:#7c3aed;">&times; 10<br>crore<br>a day<br>&rarr;</td>
-          <td class="sc-c" width="56%" valign="middle" style="background:#f5f0ff;border:1.5px solid #7c3aed;border-radius:12px;padding:14px 6px;">
-            <div class="sc-l" style="font-size:12px;line-height:16px;color:#555555;">electricity bill, per year</div>
-            <div class="sc-b" style="font-family:Montserrat,'Arial Black',Arial,sans-serif;font-size:27px;line-height:33px;font-weight:900;color:#7c3aed;">≈ $1 million</div>
-            <div class="sc-l" style="font-size:11px;line-height:15px;color:#6b6b76;">34,000 kWh a day at ~8.6¢ per unit · illustrative maths</div>
-          </td>
-        </tr>
-      </table>
+    <h2>The margin note (the part nobody talks about)</h2>
+    <p>While the discourse goes round and round, Gen Z is quietly changing how business works.</p>
 
-      <p style="margin:0 0 20px 0;">That’s about $2,900 a day, using the average US industrial electricity price for 2025. Roughly a million dollars a year. Real money, but not “tens of millions.”</p>
+    <p><b>Consumer behaviour.</b> We’re not easy to sell to. HUL’s CEO says India has almost 400 million Gen Z consumers, and a Redseer report projects we’ll account for $1.3 trillion in consumption by 2030. But in one Indian survey, nearly 8 in 10 of us said we’d switch brands if something better came along. Another found quality (51%) and price (49%) drive our purchases far more than reviews or trends, and 74% said good customer experience builds trust. On fashion platforms, our average spend per purchase is roughly half that of millennials. That’s less “reckless spender” and more “I compared three tabs first.” Brands that earn trust win. Brands that just shout lose.</p>
 
-      <!-- Stat box -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px 0;background:#f5f0ff;border-left:5px solid #7c3aed;border-radius:0 12px 12px 0;">
-        <tr><td style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;">
-          <div class="st-n" style="font-family:Montserrat,'Arial Black',Arial,sans-serif;font-size:31px;line-height:34px;font-weight:900;color:#7c3aed;">Nearly 4 in 10</div>
-          <div style="font-size:14.5px;line-height:23px;color:#333333;margin-top:4px;">messages would need to be a “thank you” for the electricity bill to even reach $10 million. That’s about a billion thank-yous a day, when OpenAI said in mid-2025 that ChatGPT handled around 2.5 billion messages a day in total.</div>
-        </td></tr>
-      </table>
+    <div class="stat">
+      <b>104%</b>
+      <span>jump in Indian LinkedIn members adding “Founder” to their profiles in a year, with Gen Z leading it. 75% of Gen Z entrepreneurs in India run multiple income streams (vs 62% of Gen X), and about 85% of Gen Z founders say AI and digital tools matter to their business.</span>
+    </div>
 
-      <!-- Note box -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px 0;background:#f5f0ff;border-left:5px solid #7c3aed;border-radius:0 12px 12px 0;">
-        <tr><td style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:24px;color:#333333;">
-          <b>The bit most posts skip:</b> this is rough maths. Electricity isn’t AI’s only cost (chips and cooling are huge), a short “thanks” probably costs less than an average query, and 0.34 Wh is Altman’s own number, shared without a method. But it shows what “tens of millions” really was: a punchline that became a “fact” because nobody ran the numbers.
-        </td></tr>
-      </table>
+    <p><b>Startups and young entrepreneurship.</b> We’re not waiting for permission. Side hustles, one-person brands, newsletters like this one. A LinkedIn report found that 70% of Gen Z plan to start a business or a side hustle. The corporate ladder isn’t the only path anymore, and a lot of us figured that out early.</p>
 
-      <p style="margin:0 0 20px 0;"><b>The real price of politeness is the essay you get back.</b> That 44.3% matters far more than any single “please.” Sweet-talk the AI and it sweet-talks back, at length. The researchers’ advice is to keep your tone “neutral leaning towards firm.” Firm, not abusive. (Both studies are preprints, not yet peer reviewed, and Anthropic’s usage policy now even rules out sustained, pointless cruelty towards its models.)</p>
+    <p><b>The Zepto story, the honest version.</b> Childhood friends Aadit Palicha and Kaivalya Vohra dropped out of Stanford and started Zepto in 2021. It became a unicorn in August 2024 and raised $450 million at a $7 billion valuation in October 2025. Daily orders went from 500,000 to 1.7 million in five quarters, and it handled around 210 million orders in the quarter ended March 2026. Insane growth.</p>
 
-      <p style="margin:0 0 20px 0;"><b>The part nobody’s talking about: who’s training whom?</b> We’ve actually been here before. In 2018, Amazon added a “Magic Word” feature to Alexa that thanks kids for saying “please.” Parents had asked for it, worried their kids were learning to bark orders at a speaker and would carry that habit over to people.</p>
-      <p style="margin:0 0 20px 0;">Those kids talked to Alexa for a few minutes a day. A lot of us now spend <i>hours</i> typing to AI at work, and the machine is quietly rewarding the blunt version of us. Shorter. No fluff. Do it again.</p>
+    <div class="note"><b>The bit most posts skip:</b> in mid-2026, Zepto pushed back its IPO and was set to raise money at around $4.5 billion, down from that $7 billion peak. Seed funding in India also fell nearly 30% in 2025. Building something big isn’t a fairy tale, and it isn’t a straight line. The point isn’t that young founders always win. It’s that we’re trying, in numbers the stereotype can’t explain.</div>
 
-      <!-- Note box -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px 0;background:#f5f0ff;border-left:5px solid #7c3aed;border-radius:0 12px 12px 0;">
-        <tr><td style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:24px;color:#333333;">
-          <b>Remember the “Gen Z stare”?</b> A few weeks ago we talked about young people being called too blunt at work. Now imagine the Gen Z <i>prompt voice</i> (“fix this. shorter. again.”) leaking into Slack messages to a colleague. No study has proved that spillover yet. But parents didn’t wait for a study before they noticed it with Alexa.
-        </td></tr>
-      </table>
+    <p><b>Social and political voice.</b> We show up. Climate, equality, mental health, labour rights, whatever the cause, we tend to say it publicly and push companies to say it too. Is it always perfect? No. But it’s a lot more engaged than “glued to their phones.”</p>
 
-      <h2 style="margin:34px 0 12px 0;font-family:Montserrat,'Arial Black',Arial,sans-serif;font-weight:800;font-size:24px;line-height:30px;color:#2340e8;">So what do we take from this?</h2>
-      <ul style="margin:0 0 22px 0;padding-left:22px;">
-        <li style="margin-bottom:10px;"><b>Be clear, not rude.</b> Rude prompts tend to be short and direct, and that’s likely what’s doing the work. Say exactly what you want and skip the insults.</li>
-        <li style="margin-bottom:10px;"><b>Put the “thanks” inside your next question.</b> A separate “thank you!” is a whole new message and a whole new reply. That’s where the waste actually sits.</li>
-        <li style="margin-bottom:10px;"><b>Do the maths on viral numbers.</b> “Tens of millions” spread because it was funny. Five minutes with a calculator says otherwise.</li>
-        <li style="margin-bottom:10px;"><b>Notice your prompt voice.</b> If your messages to people start sounding like instructions to a chatbot, that’s worth catching early.</li>
-      </ul>
+    <h2>So, is Gen Z “less capable” at work?</h2>
+    <p>I think we’re just <i>differently</i> wired. We’re fast with tools (74% of Gen Zs globally use AI in their day-to-day work), comfortable with change, allergic to pointless hierarchy, and a little too honest for some people’s comfort. Both sides have something to learn: we could use more patience and people skills, and workplaces could use less “that’s how it’s always been done.”</p>
 
-      <!-- Closing margin note -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px 0;background:#f5f0ff;border-left:5px solid #7c3aed;border-radius:0 12px 12px 0;">
-        <tr><td style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:24px;color:#333333;">
-          <b>Margin note:</b> the headline asked whether our manners cost OpenAI money. Wrong question. The machine doesn’t care how we talk to it. We should care what talking to it is doing to how we talk.
-        </td></tr>
-      </table>
+    <p>The best teams I see aren’t Gen Z versus everyone else. They’re the ones where people swap notes.</p>
 
-      <!-- Reply question -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px 0;border:1.5px solid #e6e6ec;border-radius:14px;">
-        <tr><td style="padding:18px 22px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:19px;line-height:28px;color:#2340e8;">
-          Hit reply and be honest: when ChatGPT gets it wrong, do you get nicer or meaner? And have you ever caught your “prompt voice” in a message to a real person? I read every reply.
-        </td></tr>
-      </table>
+    <p class="src">Sources: Deloitte Global 2026 Gen Z and Millennial Survey; LinkedIn India (May 2026); Redseer; Business Today–PRICE Gen Z survey (Jan 2026); Rukam Capital–YouGov study; Business Standard, YourStory and TechCrunch (Zepto). These are survey figures, so they show what people say, not what everyone does.</p>
+</template>
 
-      <p style="margin:0 0 4px 0;">Until next week,</p>
-      <p style="margin:0 0 24px 0;"><b>Divyanshi</b></p>
+<template id="post-office-50-paise">
+<p>Hey folks, Divyanshi here.</p>
 
-      <p style="margin:0 0 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#777777;">Sources: Penn State studies (2025, and July 2026 preprint) via <a href="https://fortune.com/article/being-mean-to-chatgpt-can-boost-its-accuracy-but-your-tone-could-have-an-even-bigger-impact-on-computing-costs" style="color:#777777;">Fortune</a> (22 Nov 2026); Altman’s reply on X (16 Apr 2025) via <a href="https://techcrunch.com/2025/04/20/your-politeness-could-be-costly-for-openai/" style="color:#777777;">TechCrunch</a>; Altman, “The Gentle Singularity” (June 2025); ChatGPT message volume via <a href="https://spectrum.ieee.org/amp/ai-energy-use-2674006832" style="color:#777777;">IEEE Spectrum</a>; 2025 US industrial electricity price (8.62¢/kWh) from the <a href="https://www.eia.gov/EnergyExplained/electricity/prices-and-factors-affecting-prices.php" style="color:#777777;">US EIA</a>; Alexa “Magic Word” via <a href="https://www.technologyreview.com/2018/04/25/143230/please-alexa-amazons-new-parental-controls-will-encourage-politeness/" style="color:#777777;">MIT Technology Review</a> (2018). The 10 crore example and the $1 million estimate are illustrative maths, not from any study.</p>
-    </td></tr>
+    <p>Welcome back to <b>The Margins</b>, where we look at the angles people skip while everyone’s busy sharing the headline.</p>
 
-    <!-- Footer -->
-    <tr><td class="pad" align="center" style="padding:22px 32px 28px 32px;background:#fafafd;border-top:1px solid #e6e6ec;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#6b6b76;">
-      © The Margins · Written by Divyanshi<br>
-      You’re getting this because you subscribed to The Margins.<br>
-      <a href="{{ mirror }}" style="color:#6b6b76;">View in browser</a> &nbsp;·&nbsp;
-      <a href="{{ unsubscribe }}" style="color:#6b6b76;">Unsubscribe</a>
-    </td></tr>
+    <p>This week’s headline made the rounds for all the right reasons: <b>a post office in Chennai was ordered to pay ₹15,000 for not returning 50 paise.</b> Cue the jokes. I laughed too. Then I kept thinking about it.</p>
 
-  </table>
+    <h2>What actually happened</h2>
+    <p>In December 2023, a man named Manasha went to the Polichalur post office to send a registered letter. The postage was ₹29.50. He paid ₹30 and waited for his 50 paise. The clerk said the software rounds amounts to the nearest rupee, so there was no change to give.</p>
 
-</td></tr>
-</table>
+    <figure class="fig">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Receipt showing a fee of 29.50 rupees, 30 paid, 50 paise change due but rounded off to nothing" style="font-family:var(--body)">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
+        <rect x="20" y="16" width="340" height="228" rx="12" fill="#fff" stroke="#e6e6ec" stroke-width="2"/>
+        <text x="40" y="50" font-size="16" font-weight="700" fill="#111">Polichalur post office</text>
+        <line x1="40" y1="64" x2="340" y2="64" stroke="#cfcfd6" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="40" y="96" font-size="16" fill="#444">Registered letter</text><text x="340" y="96" font-size="16" fill="#111" text-anchor="end">&#8377;29.50</text>
+        <text x="40" y="128" font-size="16" fill="#444">Paid in cash</text><text x="340" y="128" font-size="16" fill="#111" text-anchor="end">&#8377;30.00</text>
+        <line x1="40" y1="146" x2="340" y2="146" stroke="#cfcfd6" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="40" y="180" font-size="17" font-weight="700" fill="#7c3aed">Change due</text><text x="340" y="180" font-size="17" font-weight="700" fill="#7c3aed" text-anchor="end">&#8377;0.50</text>
+        <rect x="40" y="198" width="300" height="30" rx="15" fill="#f5f0ff"/>
+        <text x="190" y="218" font-size="13" fill="#7c3aed" font-weight="700" text-anchor="middle">Software: round to nearest &#8377;1</text>
+        <path d="M366 178 C 400 178, 410 150, 438 142" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#ah)"/>
+        <circle cx="520" cy="112" r="68" fill="#f5f0ff" stroke="#7c3aed" stroke-width="3"/>
+        <text x="520" y="124" font-size="46" font-weight="900" fill="#7c3aed" text-anchor="middle" style="font-family:var(--display)">50</text>
+        <text x="520" y="150" font-size="16" fill="#7c3aed" text-anchor="middle">paise</text>
+        <text x="520" y="212" font-size="15" font-weight="700" fill="#2340e8" text-anchor="middle">Returned at the counter:</text>
+        <text x="520" y="236" font-size="22" font-weight="900" fill="#2340e8" text-anchor="middle" style="font-family:var(--display)">&#8377;0</text>
+      </svg>
+      <figcaption>How a &#8377;29.50 fee turned into a court case.</figcaption>
+    </figure>
+
+    <p>He offered to pay through UPI instead, so the exact amount could go through. The post office said no, citing a technical issue. So he did what almost nobody does over 50 paise: he filed a complaint with the district consumer commission.</p>
+
+    <p>India Post’s defence was that amounts under 50 paise are normally ignored and the software is set to round. The commission called it an unfair trade practice under the Consumer Protection Act, 2019, and ordered the post office to refund the 50 paise, pay ₹10,000 for mental agony and service deficiency, and pay ₹5,000 towards costs.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 170" role="img" aria-label="Timeline: December 2023 letter posted, about 9 months later the commission order on 11 September 2024, about 6 weeks later the story hits the news on 22 October 2024" style="font-family:var(--body)">
+        <line x1="80" y1="80" x2="560" y2="80" stroke="#cfcfd6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="80" y1="80" x2="320" y2="80" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="80" cy="80" r="11" fill="#2340e8"/><circle cx="320" cy="80" r="11" fill="#7c3aed"/><circle cx="560" cy="80" r="11" fill="#2340e8"/>
+        <text x="200" y="64" font-size="13" fill="#6b6b76" text-anchor="middle">about 9 months</text>
+        <text x="440" y="64" font-size="13" fill="#6b6b76" text-anchor="middle">about 6 weeks</text>
+        <text x="80" y="38" font-size="16" font-weight="700" fill="#111" text-anchor="middle">Dec 2023</text>
+        <text x="320" y="38" font-size="16" font-weight="700" fill="#111" text-anchor="middle">11 Sep 2024</text>
+        <text x="560" y="38" font-size="16" font-weight="700" fill="#111" text-anchor="middle">22 Oct 2024</text>
+        <text x="80" y="116" font-size="14" fill="#444" text-anchor="middle">Letter posted,</text><text x="80" y="136" font-size="14" fill="#444" text-anchor="middle">change not returned</text>
+        <text x="320" y="116" font-size="14" fill="#444" text-anchor="middle">Commission orders</text><text x="320" y="136" font-size="14" fill="#444" text-anchor="middle">&#8377;15,000 in total</text>
+        <text x="560" y="116" font-size="14" fill="#444" text-anchor="middle">Story hits the</text><text x="560" y="136" font-size="14" fill="#444" text-anchor="middle">news and goes viral</text>
+      </svg>
+      <figcaption>From one counter to a consumer ruling, in about ten months.</figcaption>
+    </figure>
+
+    <div class="stat">
+      <b>₹15,000</b>
+      <span>ordered in total: ₹10,000 compensation plus ₹5,000 litigation costs, on top of the 50 paise refund. One outlet worked out the “return” at nearly 3 million percent. Funny maths, easy joke.</span>
+    </div>
+
+    <h2>The story we’re told</h2>
+    <p>Man wins lottery over pocket change. Government department gets owned by a coin. Share, laugh, scroll.</p>
+
+    <hr class="divider">
+
+    <h2>The margin note (the part nobody talks about)</h2>
+    <p>Nobody wins ₹15,000 because 50 paise matters to them. They win because the <i>rule</i> behind it does.</p>
+
+    <p>Manasha’s argument went beyond his own coin. He said a rounding practice like this could add up to serious money over time and even mean lost GST revenue. Here’s a made-up example, not from the case, just to show scale: 50 paise on one customer is nothing. The same rule on a million transactions is ₹5 lakh, and every single person who paid it felt exactly nothing.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 230" role="img" aria-label="Illustration: one customer loses 50 paise, a million customers lose 5 lakh rupees" style="font-family:var(--body)">
+        <circle cx="80" cy="96" r="9" fill="#2340e8"/>
+        <text x="80" y="132" font-size="15" fill="#444" text-anchor="middle">1 customer</text>
+        <text x="80" y="156" font-size="20" font-weight="900" fill="#2340e8" text-anchor="middle" style="font-family:var(--display)">&#8377;0.50</text>
+        <path d="M150 96 L 262 96" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#ah3)"/>
+        <defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
+        <text x="206" y="82" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">&#215; 10 lakh</text>
+        <rect x="300" y="26" width="320" height="140" rx="14" fill="#f5f0ff" stroke="#7c3aed" stroke-width="2"/>
+        <circle cx="318" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="44" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="64" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="84" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="104" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="124" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="318" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="336" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="354" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="372" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="390" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="408" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="426" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="444" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="462" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="480" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="498" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="516" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="534" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="552" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="570" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/><circle cx="588" cy="144" r="5.5" fill="#7c3aed" opacity=".85"/>
+        <text x="460" y="205" font-size="26" font-weight="900" fill="#7c3aed" text-anchor="middle" style="font-family:var(--display)">&#8377;5,00,000</text>
+        <text x="460" y="223" font-size="12" fill="#6b6b76" text-anchor="middle">and nobody felt it</text>
+      </svg>
+      <figcaption>Illustrative maths, not from the case: tiny losses add up when a rule repeats.</figcaption>
+    </figure>
+
+    <p>That’s the trick with small unfairness. It’s made of amounts too small to complain about, repeated enough times to be big. It survives because each person’s loss sits below their personal “is this worth my time” line.</p>
+
+    <div class="note"><b>The bit most posts skip:</b> rounding itself isn’t evil. Round to the nearest rupee and, in theory, you go down about as often as you go up. What made this case different is that he was on the losing side with no way out. The fee was ₹29.50, he’d paid ₹30, he offered a digital option that would have made it exact, and the answer was still no. A rule that can’t explain itself and can’t be avoided stops being a convenience and starts being a charge.</div>
+
+    <p><b>Consumer behaviour.</b> Be honest: would you have filed a complaint? Most of us wouldn’t. We do the quick maths in our heads, the time, the forms, the follow-ups, versus 50 paise, and we walk away. That’s practical. It’s also exactly why small rules stay unchallenged.</p>
+
+    <div class="stat">
+      <b>₹2.5 lakh</b>
+      <span>is what he first asked for as compensation for mental agony, plus ₹10,000 in costs. He got a fraction of the first and half of the second. The principle cost him real effort, and it still wasn’t about the money.</span>
+    </div>
+
+    <p><b>The quiet UPI subplot.</b> A lot of us, especially younger people, have basically stopped dealing with change. We pay the exact amount, to the paisa, in a couple of taps. UPI handles 29.50 without drama. So a counter that insists on whole rupees feels like a cash-era habit in a paisa-era country. That gap between how people actually pay and how some systems are set up is where these little disputes come from. Expect more of them.</p>
+
+    <h2>So what do we take from this?</h2>
+    <ul>
+      <li><b>Check the receipt.</b> This whole case started with a receipt showing ₹29.50.</li>
+      <li><b>Notice rounded rules.</b> “The system does it” is a setting someone chose, not a law of nature.</li>
+      <li><b>Ask who collects the shrugs.</b> If a million people each let it go, someone is on the other side of that number.</li>
+    </ul>
+
+    <p>It took one person treating 50 paise as a principle, not a price, to make a government department explain itself in writing. That’s a good reminder that the small stuff isn’t always small.</p>
+
+    <div class="note"><b>Margin note:</b> we argue loudly about the big numbers and let the tiny ones quietly set the rules. The 50 paise was never the story. The story was how many people would have let it go, and how many rules are still standing because they did.</div>
+
+    <p class="src">Sources: Times of India (22 Oct 2024); PTI via Business Standard (23 Oct 2024); Patrika (24 Oct 2024); Siasat. Reports differ on whether the incident was on 3 or 13 December 2023. The ₹5 lakh example is illustrative and not part of the case.</p>
+</template>
+
+<template id="rude-to-chatgpt">
+    <p>Hey folks, Divyanshi here.</p>
+
+    <p>Welcome back to <b>The Margins</b>, where we look at the angles people skip while everyone’s busy sharing the headline.</p>
+
+    <p>Quick question before we start. When ChatGPT gets something wrong for the third time, what happens to your tone? Do you stay sweet, or does it slowly turn into <i>“NO. Read what I said. Again.”</i>?</p>
+
+    <p>Turns out the second one might actually work better. <b>Which is a slightly uncomfortable thing to learn about a tool most of us now talk to every day.</b></p>
+
+    <h2>What actually happened</h2>
+    <p>Two researchers at Penn State, Om Dobariya and Akhil Kumar, took 50 questions and rewrote each one in five tones, from very polite (“Would you be so kind as to solve the following question?”) all the way to very rude. Then they ran them through ChatGPT.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 170" role="img" aria-label="Very rude prompts got 84.8 percent correct, very polite prompts got 80.8 percent correct" style="font-family:var(--body)">
+        <rect x="10" y="10" width="300" height="150" rx="14" fill="#f5f0ff" stroke="#7c3aed" stroke-width="2"></rect>
+        <text x="160" y="82" font-size="48" font-weight="900" fill="#7c3aed" text-anchor="middle" style="font-family:var(--display)">84.8%</text>
+        <text x="160" y="118" font-size="16" fill="#444" text-anchor="middle">correct with “very rude” prompts</text>
+        <rect x="330" y="10" width="300" height="150" rx="14" fill="#fff" stroke="#e6e6ec" stroke-width="2"></rect>
+        <text x="480" y="82" font-size="48" font-weight="900" fill="#2340e8" text-anchor="middle" style="font-family:var(--display)">80.8%</text>
+        <text x="480" y="118" font-size="16" fill="#444" text-anchor="middle">correct with “very polite” prompts</text>
+      </svg>
+      <figcaption>Same 50 questions, same chatbot (GPT-4o). Only the tone changed.</figcaption>
+    </figure>
+
+    <p>Then, in July 2026, they went bigger: four AI models, 570 questions, seven tones ranging from flattering to threatening. This time accuracy barely moved. But something else did.</p>
+
+    <div class="stat">
+      <b>44.3%</b>
+      <span>is how much the length of the AI’s answers swung depending on tone. Polite, sweet-talking prompts got longer replies, which cost more computing power. Blunt prompts got shorter ones.</span>
+    </div>
+
+    <p>When Fortune covered it last month, the study landed right on top of an older viral moment. Back in April 2025, someone on X asked how much OpenAI was losing on electricity because people say “please” and “thank you” to ChatGPT. Sam Altman replied:</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 150" role="img" aria-label="Sam Altman on X, 16 April 2025: tens of millions of dollars well spent, you never know" style="font-family:var(--body)">
+        <rect x="10" y="10" width="620" height="130" rx="14" fill="#fff" stroke="#e6e6ec" stroke-width="2"></rect>
+        <rect x="22" y="26" width="5" height="98" rx="2.5" fill="#7c3aed"></rect>
+        <text x="40" y="46" font-size="15" font-weight="700" fill="#111">Sam Altman</text>
+        <text x="138" y="46" font-size="15" fill="#6b6b76">@sama · Apr 16, 2025</text>
+        <text x="40" y="88" font-size="24" font-weight="700" fill="#111">tens of millions of dollars well</text>
+        <text x="40" y="120" font-size="24" font-weight="700" fill="#111">spent--you never know</text>
+      </svg>
+      <figcaption>One reply on X. No data, no blog post. It became a headline anyway.</figcaption>
+    </figure>
+
+    <h2>The story we’re told</h2>
+    <p>Stop being nice to your AI. Rude prompts get better answers, and your manners are burning millions in electricity. Politeness is officially a waste.</p>
+    <p>Share, laugh, scroll.</p>
+
+    <hr class="divider">
+
+    <h2>The margin note (the part nobody talks about)</h2>
+    <p><b>First, let’s actually check the “tens of millions.”</b> Altman’s reply was a joke. Even TechCrunch said his tone suggested he hadn’t done any precise maths. So let’s do it for him.</p>
+
+    <p>In a blog post two months later, Altman said an average ChatGPT query uses about 0.34 watt-hours of electricity. Let’s be generous and say people send <b>10 crore</b> separate “thank you” messages a day, and each costs as much as a full query:</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 200" role="img" aria-label="Illustration: one thank-you uses 0.34 watt-hours; 10 crore a day comes to about 1 million dollars a year in electricity" style="font-family:var(--body)">
+        <defs><marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"></path></marker></defs>
+        <rect x="10" y="40" width="170" height="110" rx="14" fill="#fff" stroke="#e6e6ec" stroke-width="2"></rect>
+        <text x="95" y="82" font-size="15" fill="#444" text-anchor="middle">1 “thank you”</text>
+        <text x="95" y="118" font-size="28" font-weight="900" fill="#2340e8" text-anchor="middle" style="font-family:var(--display)">0.34 Wh</text>
+        <text x="245" y="80" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">× 10 crore</text>
+        <text x="245" y="98" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">a day</text>
+        <path d="M200 116 L 290 116" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#ahr)"></path>
+        <rect x="310" y="20" width="320" height="150" rx="14" fill="#f5f0ff" stroke="#7c3aed" stroke-width="2"></rect>
+        <text x="470" y="60" font-size="15" fill="#444" text-anchor="middle">electricity bill, per year</text>
+        <text x="470" y="108" font-size="38" font-weight="900" fill="#7c3aed" text-anchor="middle" style="font-family:var(--display)">≈ $1 million</text>
+        <text x="470" y="142" font-size="13" fill="#6b6b76" text-anchor="middle">34,000 kWh a day at ~8.6¢ per unit</text>
+      </svg>
+      <figcaption>Illustrative maths, not from any study.</figcaption>
+    </figure>
+
+    <p>That’s about $2,900 a day, using the average US industrial electricity price for 2025. Roughly a million dollars a year. Real money, but not “tens of millions.”</p>
+
+    <div class="stat">
+      <b>Nearly 4 in 10</b>
+      <span>messages would need to be a “thank you” for the electricity bill to even reach $10 million. That’s about a billion thank-yous a day, when OpenAI said in mid-2025 that ChatGPT handled around 2.5 billion messages a day in total.</span>
+    </div>
+
+    <div class="note"><b>The bit most posts skip:</b> this is rough maths. Electricity isn’t AI’s only cost (chips and cooling are huge), a short “thanks” probably costs less than an average query, and 0.34 Wh is Altman’s own number, shared without a method. But it shows what “tens of millions” really was: a punchline that became a “fact” because nobody ran the numbers.</div>
+
+    <p><b>The real price of politeness is the essay you get back.</b> That 44.3% matters far more than any single “please.” Sweet-talk the AI and it sweet-talks back, at length. The researchers’ advice is to keep your tone “neutral leaning towards firm.” Firm, not abusive. (Both studies are preprints, not yet peer reviewed, and Anthropic’s usage policy now even rules out sustained, pointless cruelty towards its models.)</p>
+
+    <p><b>The part nobody’s talking about: who’s training whom?</b> We’ve actually been here before. In 2018, Amazon added a “Magic Word” feature to Alexa that thanks kids for saying “please.” Parents had asked for it, worried their kids were learning to bark orders at a speaker and would carry that habit over to people.</p>
+
+    <p>Those kids talked to Alexa for a few minutes a day. A lot of us now spend <i>hours</i> typing to AI at work, and the machine is quietly rewarding the blunt version of us. Shorter. No fluff. Do it again.</p>
+
+    <div class="note"><b>Remember the “Gen Z stare”?</b> A few weeks ago we talked about young people being called too blunt at work. Now imagine the Gen Z <i>prompt voice</i> (“fix this. shorter. again.”) leaking into Slack messages to a colleague. No study has proved that spillover yet. But parents didn’t wait for a study before they noticed it with Alexa.</div>
+
+    <h2>So what do we take from this?</h2>
+    <ul>
+      <li><b>Be clear, not rude.</b> Rude prompts tend to be short and direct, and that’s likely what’s doing the work. Say exactly what you want and skip the insults.</li>
+      <li><b>Put the “thanks” inside your next question.</b> A separate “thank you!” is a whole new message and a whole new reply. That’s where the waste actually sits.</li>
+      <li><b>Do the maths on viral numbers.</b> “Tens of millions” spread because it was funny. Five minutes with a calculator says otherwise.</li>
+      <li><b>Notice your prompt voice.</b> If your messages to people start sounding like instructions to a chatbot, that’s worth catching early.</li>
+    </ul>
+
+    <div class="note"><b>Margin note:</b> the headline asked whether our manners cost OpenAI money. Wrong question. The machine doesn’t care how we talk to it. We should care what talking to it is doing to how we talk.</div>
+
+    <p class="src">Sources: Penn State studies (2025, and July 2026 preprint) via <a href="https://fortune.com/article/being-mean-to-chatgpt-can-boost-its-accuracy-but-your-tone-could-have-an-even-bigger-impact-on-computing-costs" target="_blank" rel="noopener">Fortune</a> (22 Nov 2026); Altman’s reply on X (16 Apr 2025) via <a href="https://techcrunch.com/2025/04/20/your-politeness-could-be-costly-for-openai/" target="_blank" rel="noopener">TechCrunch</a>; Altman, “The Gentle Singularity” (June 2025); ChatGPT message volume via <a href="https://spectrum.ieee.org/amp/ai-energy-use-2674006832" target="_blank" rel="noopener">IEEE Spectrum</a>; 2025 US industrial electricity price (8.62¢/kWh) from the <a href="https://www.eia.gov/EnergyExplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">US EIA</a>; Alexa “Magic Word” via <a href="https://www.technologyreview.com/2018/04/25/143230/please-alexa-amazons-new-parental-controls-will-encourage-politeness/" target="_blank" rel="noopener">MIT Technology Review</a> (2018). The 10 crore example and the $1 million estimate are illustrative maths, not from any study.</p>
+</template>
+
+<script>
+  /* ===== 1) YOUR SOCIAL LINKS (a button with an empty link is hidden) ===== */
+  const LINKS = { linkedin: "", instagram: "", x: "" };
+
+  /* ===== 2) YOUR BLOGS (newest first or any order, they are sorted by date) =====
+     To add a blog: add a <template id="your-id"> ... </template> with its text above,
+     then add one entry here. slug = the web address bit, tpl = that template id. */
+  const POSTS = [
+    { slug: "gen-z-at-work", tpl: "gen-z-at-work", date: "2026-12-05", read: 5,
+      title: "Gen Z \u201ccan\u2019t work\u201d? Okay, but who\u2019s building the new office?",
+      excerpt: "The most mocked generation at work is quietly rewriting the rules. Burnout, leadership, Zepto and the numbers nobody mentions." },
+    { slug: "post-office-50-paise", tpl: "post-office-50-paise", date: "2026-12-09", read: 5,
+      title: "The 50 paise that cost India Post \u20b915,000",
+      excerpt: "A man in Chennai wanted his change back and ended up with \u20b915,000. The part everyone skipped: why tiny rules survive.",
+      end: "Hit reply and be honest: what\u2019s the smallest thing you\u2019ve ever fought over, and would you do it again?" },
+    { slug: "rude-to-chatgpt", tpl: "rude-to-chatgpt", date: "2026-12-27", read: 6,
+      title: "Being rude to ChatGPT gets you better answers",
+      excerpt: "Sam Altman says your \u201cplease\u201d costs millions. I did the maths. The real cost of your tone is somewhere nobody\u2019s looking.",
+      end: "Hit reply and be honest: when ChatGPT gets it wrong, do you get nicer or meaner? And have you ever caught your \u201cprompt voice\u201d in a message to a real person?" }
+  ];
+
+  const PAGE = 10; let shown = PAGE;
+  const $ = id => document.getElementById(id);
+  const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const posts = POSTS.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const SITE = "Divyanshi \u00b7 The Margins";
+
+  document.querySelectorAll("[data-link]").forEach(el => {
+    const url = LINKS[el.dataset.link];
+    if (!url) { el.hidden = true; return; }
+    el.href = url; el.target = "_blank"; el.rel = "noopener";
+  });
+
+  function renderList() {
+    if (!posts.length) { $("list").innerHTML = '<div class="empty">First issue coming soon.</div>'; $("more").innerHTML = ""; return; }
+    $("list").innerHTML = posts.slice(0, shown).map(p =>
+      `<a class="post" href="#/${p.slug}"><h2>${p.title}</h2><div class="meta">${fmt(p.date)} \u2022 ${p.read} min read</div><p>${p.excerpt}</p></a>`).join("");
+    $("more").innerHTML = posts.length > shown ? '<button id="lm">Load more</button>' : "";
+    if ($("lm")) $("lm").onclick = () => { shown += PAGE; renderList(); };
+  }
+
+  function route() {
+    const m = location.hash.match(/^#\/(.+)$/);
+    const p = m && posts.find(x => x.slug === decodeURIComponent(m[1]));
+    if (p) {
+      $("bTitle").textContent = p.title;
+      $("bMeta").textContent = fmt(p.date) + " \u2022 " + p.read + " min read";
+      $("bBody").innerHTML = $(p.tpl).innerHTML;
+      $("bQ").textContent = p.end || "Hit reply and be honest: have you ever been called \u201ctypical Gen Z\u201d at work, and did you clap back or just give the stare?";
+      $("home").hidden = true; $("blog").hidden = false;
+      document.title = p.title + " \u00b7 The Margins";
+    } else {
+      $("blog").hidden = true; $("home").hidden = false;
+      document.title = SITE;
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* Subscribe button in the top bar: scroll to the sign-up box and focus the email field */
+  $("navSub").addEventListener("click", e => {
+    e.preventDefault();
+    $("subscribeForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => document.querySelector("#sibf input[type=email]").focus({ preventScroll: true }), 450);
+  });
+  /* After sending, Brevo opens in a new tab; show a friendly note here and clear the field */
+  $("sibf").addEventListener("submit", () => setTimeout(() => { $("thanks").hidden = false; $("sibf").reset(); }, 300));
+
+  window.addEventListener("hashchange", route);
+  renderList(); route();
+</script>
 </body>
 </html>
